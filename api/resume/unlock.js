@@ -1,17 +1,20 @@
 
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
+import { get } from '@vercel/blob';
 import { timingSafeEqual } from 'node:crypto';
+import { Readable } from 'node:stream';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ message: 'Method not allowed.' });
+    return res.status(405).json({
+      message: 'Method not allowed.',
+    });
   }
 
-  const submittedPassword =
-    typeof req.body?.password === 'string' ? req.body.password : '';
-
   const expectedPassword = process.env.RESUME_PASSWORD;
+  const submittedPassword =
+    typeof req.body?.password === 'string'
+      ? req.body.password
+      : '';
 
   if (!expectedPassword) {
     return res.status(500).json({
@@ -33,23 +36,25 @@ export default async function handler(req, res) {
   }
 
   try {
-    const resumePath = path.join(
-      process.cwd(),
-      'private',
-      'Abigail Bravo_Apple_December 2026_Resume.pdf'
-    );
+    const result = await get('Abigail Bravo_Resume.pdf', {
+      access: 'private',
+    });
 
-    const pdf = await readFile(resumePath);
+    if (!result || result.statusCode !== 200 || !result.stream) {
+      return res.status(404).json({
+        message: 'Résumé file not found.',
+      });
+    }
 
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(
       'Content-Disposition',
-      'inline; filename="Abigail Bravo_Apple_December 2026_Resume.pdf"'
+      'inline; filename="Abigail-Bravo-Resume.pdf"'
     );
     res.setHeader('Cache-Control', 'private, no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
 
-    return res.status(200).send(pdf);
+    return Readable.fromWeb(result.stream).pipe(res);
   } catch (error) {
     console.error('Résumé delivery error:', error);
 

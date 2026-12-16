@@ -24,7 +24,7 @@ async function handleSubmit(event) {
   setStatus('');
 
   try {
-    const response = await fetch('/api/resume/unlock', {
+    const response = await fetch('/api/resume', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),

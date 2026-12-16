@@ -1,4 +1,4 @@
-import Resume from './pages/Resume.jsx';
+import Resume from './pages/Resume';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {

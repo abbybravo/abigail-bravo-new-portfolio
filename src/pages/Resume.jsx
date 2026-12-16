@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, LockKeyhole, Eye, EyeOff } from 'lucide-react';
 import './resume.css';
 
 const EMAIL = 'abbybravo34@gmail.com';
@@ -10,13 +10,20 @@ export default function Resume() {
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
-
+  const [showPassword, setShowPassword] = useState(false);
 
 async function handleSubmit(event) {
   event.preventDefault();
 
   if (!password.trim()) {
     setStatus('Please enter the access password.');
+    return;
+  }
+
+  const resumeWindow = window.open('about:blank', '_blank');
+
+  if (!resumeWindow) {
+    setStatus('Please allow pop-ups to open your résumé.');
     return;
   }
 
@@ -38,8 +45,10 @@ async function handleSubmit(event) {
     const pdfBlob = await response.blob();
     const pdfUrl = URL.createObjectURL(pdfBlob);
 
-    window.location.assign(pdfUrl);
+    resumeWindow.location.href = pdfUrl;
   } catch (error) {
+    resumeWindow.close();
+
     setStatus(
       error.message === 'Failed to fetch'
         ? 'Secure access is unavailable. Please request the résumé by email.'
@@ -93,19 +102,34 @@ async function handleSubmit(event) {
           <form onSubmit={handleSubmit}>
             <label htmlFor="resume-password">ACCESS PASSWORD</label>
             <div className="resume-input-row">
-              <input
+            <div className="resume-password-field">
+                <input
                 id="resume-password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Enter password"
                 autoComplete="off"
-              />
-              <button type="submit" disabled={loading}>
+                />
+
+                <button
+                type="button"
+                className="resume-visibility-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                >
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+            </div>
+
+            <button type="submit" disabled={loading}>
                 {loading ? 'CHECKING...' : 'UNLOCK'}
                 <ArrowUpRight size={15} />
-              </button>
+            </button>
             </div>
+
+
             {status && <p className="resume-status" role="alert">{status}</p>}
           </form>
         </div>

@@ -279,3 +279,36 @@
     gap: 8px;
   }
 }
+
+.resume-password-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-password-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 48px;
+}
+
+.resume-visibility-toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.resume-visibility-toggle:hover {
+  opacity: 1;
+}

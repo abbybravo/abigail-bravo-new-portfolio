@@ -23,14 +23,16 @@ const SITE = {
   location: 'Houston, Texas',
   university: 'University of Houston',
 
-  logo: '/images/ab-logo.png',
+  logoLight: '/images/light-mode-no-bg.png',
+  logoDark: '/images/dark-mode-no-bg.png',
+
   headshot: '/images/headshot.jpg',
   resume: '/Abigail-Bravo-Resume.pdf',
 
-  email: 'YOUR-EMAIL-HERE',
-  linkedin: 'YOUR-LINKEDIN-URL',
+  email: 'add formspree later',
+  linkedin: 'https://www.linkedin.com/in/abigailbravo/',
   github: 'https://github.com/abbybravo',
-  tiktok: 'YOUR-TIKTOK-URL',
+  tiktok: 'https://www.tiktok.com/@theone6372_',
 };
 
 // ==================================================
@@ -49,7 +51,6 @@ const conversation = [
   {
     from: 'me',
     image: true,
-    caption: 'And that’s me! 👋',
   },
   {
     from: 'them',
@@ -65,7 +66,7 @@ const conversation = [
   },
   {
     from: 'me',
-    text: 'I love turning good ideas into real progress — especially when people from different backgrounds build together.',
+    text: 'I LOVE turning good ideas into real progress, especially when people from different backgrounds build together!',
   },
 ];
 
@@ -78,39 +79,47 @@ const experience = [
     date: 'MAY 2025 — AUG 2025',
     title: 'Photomask Fab Support Engineering Intern',
     company: 'Micron Technology',
-    category: 'MANUFACTURING / PROGRAM EXECUTION',
+    /* category: 'MANUFACTURING / PROGRAM EXECUTION', */
     description:
       'Evaluated reticle carrier performance through a six-trial study, coordinating work across 20+ engineering partners and contributing to future carrier recommendations.',
   },
   {
     date: 'JUN 2024 — AUG 2024',
-    title: 'Mechanical / Pipe Field Engineering Intern',
-    company: 'Bechtel',
-    category: 'ENGINEERING / PROJECT EXECUTION',
+    title: 'Mechanical/Pipe Field Engineering Intern',
+    company: 'Bechtel Corporation',
+    /* category: 'ENGINEERING / PROJECT EXECUTION', */
     description:
       'Supported field engineering on a large-scale DOE project, developed equipment tracking tools, and coordinated stakeholder engagement.',
   },
+    {
+    date: 'JAN 2019 — PRESENT',
+    title: 'Project Engineer',
+    company: "Squirrel's Remodeling",
+    /* category: 'ENGINEERING / PROJECT EXECUTION', */
+    description:
+      '$100K+'
+  },
   {
     date: '2024 — PRESENT',
-    title: 'Secretary · Mentor',
-    company: 'SHPE — University of Houston',
-    category: 'LEADERSHIP / COMMUNITY',
+    title: 'Secretary, Mentor',
+    company: 'SHPE - University of Houston',
+    /* category: 'LEADERSHIP / COMMUNITY', */
     description:
       'Helped strengthen chapter operations through communication systems, automation, mentorship, and corporate engagement.',
   },
   {
     date: '2026 — PRESENT',
     title: 'Corporate Relations',
-    company: 'ColorStack — University of Houston',
-    category: 'TECHNOLOGY / INDUSTRY RELATIONS',
+    company: 'ColorStack - University of Houston',
+    /* category: 'TECHNOLOGY / INDUSTRY RELATIONS', */
     description:
       'Building relationships with technology companies and creating opportunities for students to connect with industry.',
   },
   {
     date: '2026 — PRESENT',
-    title: 'Professional Development / Corporate Relations',
-    company: 'IEEE Women in Engineering — University of Houston',
-    category: 'ENGINEERING / COMMUNITY',
+    title: 'Corporate Relations',
+    company: 'IEEE Women in Engineering - University of Houston',
+    /* category: 'ENGINEERING / COMMUNITY', */
     description:
       'Developing professional development experiences and corporate partnerships for women in engineering.',
   },
@@ -123,47 +132,127 @@ const experience = [
 const projects = [
   {
     number: '01',
-    name: 'PM Recruiting Hub',
-    type: 'PRODUCT · AUTOMATION · COMMUNITY',
-    description:
-      'A resource hub helping students discover product management opportunities, organize recruiting efforts, and navigate the path into tech.',
-    impact: '40+ opportunities · 30+ GitHub stars',
-    tag: 'Product / Technology',
-    visual: 'hub',
-    href: 'https://github.com/abbybravo/PM-Recruiting-Hub',
-    linkText: 'EXPLORE PROJECT',
-  },
-  {
-    number: '02',
-    name: 'Micron Reticle Carrier Evaluation',
-    type: 'HARDWARE · MANUFACTURING · OPERATIONS',
-    description:
-      'A six-trial evaluation studying carrier performance across pre-shipment, post-transfer, and return conditions.',
-    impact: '20+ engineering partners · Near-zero defectivity observed',
-    tag: 'Hardware / Operations',
-    visual: 'wafer',
-  },
-  {
-    number: '03',
-    name: 'SHPE Chapter Operations',
-    type: 'LEADERSHIP · SYSTEMS · COMMUNITY',
-    description:
-      'Improved chapter operations through communication systems, calendar automation, mentorship, and a growing web presence.',
-    impact: '500+ member community · 4,000+ newsletter recipients',
-    tag: 'People / Leadership',
-    visual: 'community',
-  },
-  {
-    number: '04',
-    name: 'Automated Object Sorter',
-    type: 'ENGINEERING · PROTOTYPING · TEAMWORK',
+    name: 'Mechanical Design Automated Object Sorter',
     description:
       'Collaborated on a multidisciplinary engineering project to design, prototype, and test an automated object-sorting system.',
     impact: 'Top-3 team project · 433% Figure of Merit improvement',
-    tag: 'Engineering / Design',
     visual: 'prototype',
+    gallery: [
+      {
+        src: '/images/projects/object sorter/DBT_funnel_labeled.png',
+        caption: 'Funnel',
+      },
+      {
+        src: '/images/projects/object sorter/DBT_sorter_labeled.png',
+        caption: 'Sorter',
+      },
+      {
+        src: '/images/projects/object sorter/DBT_bracket_labeled.png',
+        caption: 'Bracket',
+      },
+      {
+        src: '/images/projects/object sorter/DBT_support_labeled.png',
+        caption: 'Support',
+      },
+      {
+        src: '/images/projects/object sorter/object-sorter.png',
+        caption: 'final prototype assembly',
+      },
+    ],
+  },
+
+  {
+    number: '02',
+    name: 'PM Recruiting Hub',
+    description:
+      'A resource hub helping students discover product management opportunities, organize recruiting efforts, and navigate the path into tech.',
+    impact: '40+ opportunities · 30+ GitHub stars',
+    visual: 'hub',
+    href: 'https://github.com/abbybravo/PM-Recruiting-Hub',
+    linkText: 'EXPLORE PROJECT',
+    gallery: [],
+  },
+
+  {
+    number: '03',
+    name: 'ESP32 Camera',
+    description:
+      'Designed, prototyped, and tested an ESP32-based camera system.',
+    impact: 'lalalalala',
+    visual: 'prototype',
+    gallery: [
+      {
+        src: '/images/projects/camera/camera.png',
+        caption: 'final prototype assembly',
+      },
+    ],
+  },
+
+  {
+    number: '04',
+    name: 'Lightsaber',
+    description:
+      'Constructed a custom lightsaber by assembling the hilt and blade, soldering and testing a microcontroller-based circuit with LEDs and sensors, and integrating all components into a fully functional, interactive device with final documentation.',
+    impact: 'lalalalala',
+    visual: 'prototype',
+    gallery: [
+      {
+        src: '/images/projects/lightsaber/lightsaber.png',
+        caption: 'final prototype assembly',
+      },
+    ],
+  },
+
+    {
+    number: '05',
+    name: '4-Cylinder Engine Simulation',
+    description:
+      'Built a parametric 4-cylinder piston-crankshaft mechanism using revolute, slider, and motion-linked joints to simulate accurate mechanical motion in Fusion 360.',
+    impact: 'lalalalala',
+    visual: 'prototype',
+    gallery: [
+      {
+        src: '/images/projects/4-cylinder/4-cylinder.png',
+        caption: 'final prototype assembly',
+      },
+    ],
+    href: 'https://cougarnet1140.autodesk360.com/g/shares/SH28cd1QT2badd0ea72bedb823af72d1f1f1',
+    linkText: 'EXPLORE PROJECT',
+  },
+
+  {
+    number: '06',
+    name: 'Bull Shark Dashboard',
+    description:
+      'This interactive Power BI dashboard visualizes global bull shark sightings from 2021-2026 using the GBIF Shark Sightings Dataset. It highlights regional hotspots, year-over-year trends, and the most recent recorded sighting. The project focuses on data cleaning, geographic mapping, and visual storytelling through custom design elements, summary metrics, and filter-driven exploration.',
+    impact: '40+ opportunities · 30+ GitHub stars',
+    visual: 'hub',
+    href: 'https://app.powerbi.com/view?r=eyJrIjoiYWYwNGI4OTUtNzQwMS00ZDBiLWE2ZTQtMWQ5M2MxZjU0ZWYxIiwidCI6IjE3MGJiYWJkLWEyZjAtNGM5MC1hZDRiLTBlOGYwZjBjNDI1OSIsImMiOjN9',
+    linkText: 'EXPLORE PROJECT',
+    gallery: [],
+  },
+
+  {
+    number: '07',
+    name: 'Micron Reticle Carrier Evaluation',
+    description:
+      'A six-trial evaluation studying carrier performance across pre-shipment, post-transfer, and return conditions.',
+    impact: '20+ engineering partners · Near-zero defectivity observed',
+    visual: 'wafer',
+    gallery: [],
+  },
+  {
+    number: '08',
+    name: 'S.A.A.W.',
+    description: 'roblox game',
+    impact: 'Potential Invite to Roblox Learning Hub',
+    visual: 'S.A.A.W',
+    href: 'https://devpost.com/software/s-a-a-w',
+    linkText: 'EXPLORE PROJECT',
+    gallery: [],
   },
 ];
+
 
 // ==================================================
 // HONORS & AWARDS
@@ -193,43 +282,202 @@ const awards = [
 ];
 
 // ==================================================
-// BEYOND THE RÉSUMÉ — PHOTO GALLERY
+// BEYOND THE RÉSUMÉ — PHOTO GALLERY albums
 // ==================================================
 
-const gallery = [
+
+const albums = [
   {
-    src: '/images/gallery/shpe.jpg',
-    caption: 'Building community through SHPE.',
-    category: 'COMMUNITY',
+    slug: 'hikes',
+    title: 'hikes',
+    number: '01',
+    /* description: 'Trails, views & little adventures.', */
+    photos: [
+      {
+        src: '/images/albums/hikes/sf-hike.jpeg',
+        caption: 'sf bridge hike!',
+      },
+      
+      {
+        src: '/images/albums/hikes/cervidae.png',
+        caption: 'cervidae peak!',
+      },
+
+      {
+        src: '/images/albums/hikes/horseshoe.png',
+        caption: 'horseshoe creek trail!',
+      },
+
+    ],
   },
   {
-    src: '/images/gallery/micron.jpg',
-    caption: 'A summer learning about semiconductor manufacturing.',
-    category: 'BEHIND THE SCENES',
+    slug: 'sports',
+    title: 'sports',
+    number: '02',
+    /* description: 'Games, matches & experiences.', */
+    photos: [
+      {
+        src: '/images/albums/sports/wc1.png',
+        caption: 'wc 2026',
+      },
+      
+      {
+        src: '/images/albums/sports/wc2.png',
+        caption: 'wc 2026 - memo 💔',
+      },
+
+      {
+        src: '/images/albums/sports/shpe-flag-football.png',
+        caption: 'shpe flag football 2026 champs',
+      },
+
+      {
+        src: '/images/albums/sports/dempsey.png',
+        caption: 'met clint dempsey during 2026 wc fest in houston!!',
+      },
+
+    ],
   },
   {
-    src: '/images/gallery/convention.jpg',
-    caption: 'A moment from the SHPE National Convention.',
-    category: 'MILESTONES',
+    slug: 'travel',
+    title: 'travel',
+    number: '03',
+    /* description: 'Places, people & memories.', */
+    photos: [
+      {
+        src: '/images/albums/travel/mexico-flag.png',
+        caption: '1st time in mexico + world cup!!!',
+      },
+
+      {
+        src: '/images/albums/travel/mexico-flight.png',
+        caption: 'flying into mexico city!!!',
+      },
+
+      {
+        src: '/images/albums/travel/travel1.png',
+        caption: 'driving downtown',
+      },
+      
+      {
+        src: '/images/albums/travel/oregon-coast.jpg',
+        caption: 'oregon coast',
+      },
+
+      {
+        src: '/images/albums/travel/sf-return-2026.jpg',
+        caption: 'plane ride back from sf',
+      },
+    ],
   },
   {
-    src: '/images/gallery/friends.jpg',
-    caption: 'The people who make the journey meaningful.',
-    category: 'LIFE',
+    slug: 'life',
+    title: 'life',
+    number: '04',
+    /* description: 'Everything in between.', */
+    photos: [
+      {
+        src: '/images/albums/life/life1.png',
+        caption: 'houston symphony 2026 Christmas concert!',
+      },
+
+      {
+        src: '/images/albums/life/me-speech.png',
+        caption: 'me giving a speech at SHPE 2026',
+      },
+
+      {
+        src: '/images/albums/life/talarico.png',
+        caption: 'met talarico at school',
+      },
+      
+    ],
   },
 ];
+
+
+ // ==================================================
+ // BEYOND THE RÉSUMÉ — INDIVIDUAL ALBUM PAGE
+ // ==================================================
+
+function AlbumPage({ album, onBack }) {
+  return (
+    <main className="album-page">
+      <div className="wrap">
+        <a
+          className="album-back"
+          href="/#beyond"
+          onClick={(e) => {
+            e.preventDefault();
+            onBack();
+          }}
+        >
+          ← BACK TO BEYOND THE RÉSUMÉ
+        </a>
+
+        <header className="album-page-header">
+          <span>{album.number} / PHOTO ALBUM</span>
+          <h1>{album.title}</h1>
+          <p>{album.description}</p>
+          <span className="album-photo-count">
+            {album.photos.length} PHOTOS
+          </span>
+        </header>
+
+        <div className="masonry-gallery">
+          {album.photos.map((photo) => (
+            <figure className="masonry-photo" key={photo.src}>
+              <a
+                href={photo.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open full-size photo: ${photo.caption}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.caption}
+                  loading="lazy"
+                />
+              </a>
+
+              {photo.caption && (
+                <figcaption>{photo.caption}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+
+        <a
+          className="album-back"
+          href="/#beyond"
+          onClick={(e) => {
+            e.preventDefault();
+            onBack();
+          }}
+        >
+          ← BACK TO BEYOND THE RÉSUMÉ
+        </a>
+      </div>
+    </main>
+  );
+}
+
 
 // ==================================================
 // REUSABLE COMPONENTS
 // ==================================================
 
+
 function SectionHeading({ number, label, title, description }) {
   return (
     <div className="section-heading">
       <div>
-        <div className="section-kicker">
-          {number} / {label}
-        </div>
+        {(number || label) && (
+          <div className="section-kicker">
+            {number && <span>{number}</span>}
+            {label && <span>{label}</span>}
+          </div>
+        )}
 
         <h2>{title}</h2>
       </div>
@@ -239,14 +487,18 @@ function SectionHeading({ number, label, title, description }) {
   );
 }
 
-function Logo({ className = '' }) {
+
+function Logo({ theme }) {
   return (
-    <a
-      className={`site-logo ${className}`}
-      href="#home"
-      aria-label={`${SITE.name} home`}
-    >
-      <img src={SITE.logo} alt={SITE.name} />
+    <a href="#top" className="site-logo">
+      <img
+        src={
+          theme === 'light'
+            ? SITE.logoLight
+            : SITE.logoDark
+        }
+        alt={SITE.name}
+      />
     </a>
   );
 }
@@ -258,14 +510,16 @@ function Logo({ className = '' }) {
 function Portrait({ className = 'portrait' }) {
   return (
     <div className={className} aria-hidden="true">
+      {/*
       <img
         src={SITE.headshot}
         alt=""
         onError={(event) => {
           event.currentTarget.style.display = 'none';
         }}
-      />
-
+      /> 
+    */
+      }
       <span>AB</span>
     </div>
   );
@@ -398,7 +652,7 @@ function IntroConversation() {
       <div className="phone-shell">
         <div className="phone-screen">
           <div className="phone-status">
-            <span>9:41</span>
+            <span>1:02</span>
             <span className="status-icons">●●●　▰</span>
           </div>
 
@@ -409,8 +663,6 @@ function IntroConversation() {
               <strong>Abigail</strong>
               <small>Houston, Texas</small>
             </div>
-
-            <span className="chat-header-mark">✳</span>
           </div>
 
           <div className="chat-date">TODAY</div>
@@ -548,42 +800,76 @@ function ProjectVisual({ type }) {
 // NAVIGATION
 // ==================================================
 
-function Navigation({ theme, toggleTheme }) {
-  return (
-    <header className="nav wrap">
-      <Logo />
 
+function Navigation({ theme, toggleTheme }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = [
+    ['ABOUT', '#about'],
+    ['EXPERIENCE', '#experience'],
+    ['WORK', '#work'],
+    ['HONORS', '#honors'],
+    ['BEYOND', '#beyond'],
+    ['CONTACT', '#contact'],
+  ];
+
+  return (
+    <header className="nav">
+      <Logo theme={theme} />
+
+      {/* Desktop navigation */}
       <nav aria-label="Main navigation">
-        <a href="#about">ABOUT</a>
-        <a href="#experience">EXPERIENCE</a>
-        <a href="#work">WORK</a>
-        <a href="#honors">HONORS</a>
-        <a href="#beyond">BEYOND</a>
-        <a href="#contact">CONTACT</a>
+        {navLinks.map(([label, href]) => (
+          <a key={href} href={href}>
+            {label}
+          </a>
+        ))}
       </nav>
 
       <div className="nav-actions">
         <a className="resume-link" href="/resume">
-          RÉSUMÉ <ArrowUpRight size={13} />
+          RESUME <ArrowUpRight size={13} />
         </a>
 
         <button
           className="theme-toggle"
           onClick={toggleTheme}
-          aria-label={`Switch to ${
-            theme === 'light' ? 'dark' : 'light'
-          } mode`}
+          aria-label="Toggle theme"
         >
-          {theme === 'light' ? (
-            <Moon size={17} />
-          ) : (
-            <Sun size={17} />
-          )}
+          {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+        </button>
+
+        {/* Mobile and tablet menu button */}
+        <button
+          className={`menu-toggle ${menuOpen ? 'is-open' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+        >
+          <span />
+          <span />
+          <span />
         </button>
       </div>
+
+      {/* Dropdown navigation */}
+      {menuOpen && (
+        <div className="mobile-nav">
+          {navLinks.map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   );
 }
+
 
 // ==================================================
 // ABOUT
@@ -592,21 +878,17 @@ function Navigation({ theme, toggleTheme }) {
 function About() {
   return (
     <section className="about-section wrap section-pad" id="about">
-      <div className="section-kicker">01 / ABOUT ME</div>
-
       <div className="about-grid">
         <div className="about-story">
           <h2>
-            An engineer by education.
-            <br />
-            <em>A builder by nature.</em>
+            About Me
           </h2>
 
           <p>
-            I’m Abigail Bravo, a Mechanical Engineering student
+            I’m Abby Bravo, a first-generation Mechanical Engineering student
             at the University of Houston with a minor in Business
             Administration. I’m interested in the intersection
-            of technology, people, and execution — especially
+            of technology, people, and execution, especially
             the work that brings engineering, business, and
             cross-functional teams together.
           </p>
@@ -622,6 +904,13 @@ function About() {
             Long term, I’m working toward a career in technical
             program management and product leadership within
             technology and hardware.
+          </p>
+
+          <p>
+            Outside of the professional and academic world, I've been playing the violin for 12+ years and love running.
+            Wherever I end up full-time, I hope to audition for their city's symphony. Once I have enough funds, I want to start with
+            an IronMan 70.3, then a full iron-man and a national park marathon at some point too.
+
           </p>
         </div>
 
@@ -671,16 +960,11 @@ function Experience() {
     >
       <div className="wrap">
         <SectionHeading
-          number="02"
-          label="EXPERIENCE & LEADERSHIP"
           title={
-            <>
-              Different rooms.
-              <br />
-              <em>Shared purpose.</em>
-            </>
+          <h2>
+            Experience 
+          </h2> /* issue w ith font, not changing to what about me has */ /* 12-23-26 fixed it */
           }
-          description="Experiences across engineering, technology, operations, and communities."
         />
 
         <div className="timeline">
@@ -698,9 +982,7 @@ function Experience() {
                 <p>{item.description}</p>
               </div>
 
-              <span className="timeline-index">
-                {String(index + 1).padStart(2, '0')}
-              </span>
+              
             </article>
           ))}
         </div>
@@ -713,21 +995,52 @@ function Experience() {
 // SELECTED WORK
 // ==================================================
 
+
 function SelectedWork() {
+  const [activeGallery, setActiveGallery] = useState(null);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+
+  const closeGallery = () => {
+    setActiveGallery(null);
+    setActivePhotoIndex(0);
+  };
+
+  const nextPhoto = () => {
+    setActivePhotoIndex((current) =>
+      (current + 1) % activeGallery.gallery.length
+    );
+  };
+
+  const previousPhoto = () => {
+    setActivePhotoIndex((current) =>
+      (current - 1 + activeGallery.gallery.length) %
+      activeGallery.gallery.length
+    );
+  };
+
+  useEffect(() => {
+    if (!activeGallery) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeGallery();
+      if (event.key === 'ArrowRight') nextPhoto();
+      if (event.key === 'ArrowLeft') previousPhoto();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [activeGallery]);
+
   return (
     <section className="work-section section-pad" id="work">
       <div className="wrap">
         <SectionHeading
-          number="03"
-          label="SELECTED WORK"
-          title={
-            <>
-              Some things I’ve
-              <br />
-              <em>helped move forward.</em>
-            </>
-          }
-          description="Projects that reflect how I approach problems: with curiosity, collaboration, and a focus on making something better."
+          title={<h2>Projects</h2>}
         />
 
         <div className="project-list">
@@ -736,10 +1049,14 @@ function SelectedWork() {
               className="project-row"
               key={project.number}
             >
-              <div className="project-number">{project.number}</div>
+              <div className="project-number">
+                {project.number}
+              </div>
 
               <div className="project-main">
-                <div className="project-type">{project.type}</div>
+                <div className="project-type">
+                  {project.type}
+                </div>
 
                 <h3>{project.name}</h3>
 
@@ -749,21 +1066,140 @@ function SelectedWork() {
                   ↳ {project.impact}
                 </div>
 
-                <span className="project-tag">{project.tag}</span>
-
-                {project.href && (
-                  <a
-                    className="project-link"
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {project.linkText} <ArrowUpRight size={14} />
-                  </a>
+                {project.tag && (
+                  <span className="project-tag">
+                    {project.tag}
+                  </span>
                 )}
+
+                <div className="project-actions">
+                  {project.href && (
+                    <a
+                      className="project-link"
+                      href={project.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {project.linkText || 'EXPLORE PROJECT'}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
+
+                  {project.gallery?.length > 0 && (
+                    <button
+                      className="project-link gallery-trigger" /* controls the view in gallery button */
+                      type="button"
+                      onClick={() => {
+                        setActiveGallery(project);
+                        setActivePhotoIndex(0);
+                      }}
+                    >
+                      VIEW IN GALLERY
+                      <ArrowUpRight size={14} />
+                    </button>
+                  )}
+                </div>
               </div>
 
               <ProjectVisual type={project.visual} />
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {activeGallery && (
+        <div
+          className="gallery-overlay"
+          onClick={closeGallery}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeGallery.name} photo gallery`}
+        >
+          <button
+            className="gallery-close"
+            onClick={closeGallery}
+            aria-label="Close gallery"
+          >
+            ×
+          </button>
+
+          <div
+  className="gallery-viewer"
+  onClick={(event) => event.stopPropagation()}
+>
+  <div className="gallery-stage">
+    {activeGallery.gallery.length > 1 && (
+      <button
+        className="gallery-arrow"
+        onClick={previousPhoto}
+        aria-label="Previous photo"
+      >
+        <span> ← </span> 
+      </button>
+    )}
+
+    <img
+      className="gallery-modal-image"
+      src={activeGallery.gallery[activePhotoIndex].src}
+      alt={activeGallery.gallery[activePhotoIndex].caption}
+    />
+
+    {activeGallery.gallery.length > 1 && (
+      <button
+        className="gallery-arrow"
+        onClick={nextPhoto}
+        aria-label="Next photo"
+      >
+        <span> → </span>
+      </button>
+    )}
+  </div>
+
+  <div className="gallery-caption">
+    <p>{activeGallery.gallery[activePhotoIndex].caption}</p>
+    <span>
+      {activePhotoIndex + 1} / {activeGallery.gallery.length}
+    </span>
+  </div>
+</div>
+              
+          
+        </div>
+      )}
+    </section>
+  );
+}
+
+
+// ==================================================
+// HONORS & AWARDS
+// ==================================================
+
+function Honors() {
+  return (
+    <section
+      className="honors-section section-pad"
+      id="honors"
+    >
+      <div className="wrap">
+        <SectionHeading
+          title={
+            <h2>
+              Honors & Awards
+            </h2>
+          }
+        />
+
+        <div className="awards-list">
+          {awards.map((award) => (
+            <article className="award-row" key={award.title}>
+              <span>{award.year}</span>
+
+              <div>
+                <h3>{award.title}</h3>
+                <p>{award.detail}</p>
+              </div>
+
             </article>
           ))}
         </div>
@@ -773,81 +1209,45 @@ function SelectedWork() {
 }
 
 // ==================================================
-// HONORS & AWARDS
-// ==================================================
-
-function Honors() {
-  return (
-    <section
-      className="honors-section wrap section-pad"
-      id="honors"
-    >
-      <SectionHeading
-        number="04"
-        label="HONORS & AWARDS"
-        title={
-          <>
-            Milestones worth
-            <br />
-            <em>celebrating.</em>
-          </>
-        }
-        description="Recognition made possible by the people, communities, and opportunities along the way."
-      />
-
-      <div className="awards-list">
-        {awards.map((award) => (
-          <article className="award-row" key={award.title}>
-            <span>{award.year}</span>
-
-            <div>
-              <h3>{award.title}</h3>
-              <p>{award.detail}</p>
-            </div>
-
-            <span className="award-mark">✳</span>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ==================================================
 // BEYOND THE RÉSUMÉ
 // ==================================================
+
 
 function Beyond() {
   return (
     <section className="beyond-section section-pad" id="beyond">
       <div className="wrap">
         <SectionHeading
-          number="05"
-          label="BEYOND THE RÉSUMÉ"
           title={
-            <>
-              A little more
-              <br />
-              <em>of life in between.</em>
-            </>
+            <h2>Beyond the Resume!</h2>
           }
-          description="The people, places, experiences, and little moments that make the journey what it is."
         />
 
-        <div className="gallery-grid">
-          {gallery.map((photo) => (
-            <figure className="gallery-item" key={photo.src}>
-              <img
-                src={photo.src}
-                alt={photo.caption}
-                loading="lazy"
-              />
+        <div className="album-grid">
+          {albums.map((album) => (
+            <a
+              className="album-card"
+              href={`/beyond/${album.slug}`}
+              key={album.slug}
+            >
+              <div className="album-cover">
+                <img
+                  src={album.photos[0].src}
+                  alt={album.title}
+                  loading="lazy"
+                />
+              </div>
 
-              <figcaption>
-                <span>{photo.category}</span>
-                <p>{photo.caption}</p>
-              </figcaption>
-            </figure>
+              <div className="album-info">
+                <div>
+                  <span className="album-number">{album.number}</span>
+                  <h3>{album.title}</h3>
+                  <p>{album.description}</p>
+                </div>
+
+                <span className="album-arrow">↗</span>
+              </div>
+            </a>
           ))}
         </div>
       </div>
@@ -862,20 +1262,18 @@ function Beyond() {
 function Contact() {
   return (
     <footer className="footer wrap section-pad" id="contact">
-      <div className="section-kicker">06 / LET’S CONNECT</div>
+      <div className="section-kicker"></div>
 
       <div className="footer-grid">
         <h2>
-          Have something
-          <br />
-          <em>good in mind?</em>
+          Let's connect!
         </h2>
 
         <div className="footer-contact">
           <p>
-            I’m always interested in thoughtful conversations,
-            ambitious teams, and opportunities to build
-            something meaningful.
+            Looking for Spring + Summer 2027 internship opportunities!
+            <br />
+            Always down to chat about tech, soccer, sharks, and anything in between.
           </p>
 
           <a href={`mailto:${SITE.email}`}>
@@ -907,7 +1305,7 @@ function Contact() {
       <div className="footer-bottom">
         <Logo className="footer-logo" />
 
-        <span>MADE WITH INTENTION · HOUSTON, TX</span>
+        <span></span>
 
         <a href="#home">BACK TO TOP ↑</a>
       </div>
@@ -941,6 +1339,34 @@ function App() {
       current === 'light' ? 'dark' : 'light'
     );
   };
+  const goBackToAlbums = () => {
+  window.location.href = '/#beyond';
+};
+  const currentAlbum = albums.find(
+  (album) => window.location.pathname === `/beyond/${album.slug}`
+);
+if (currentAlbum) {
+  return (
+    <div className="site-shell">
+      <Navigation
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
+      <AlbumPage
+        album={currentAlbum}
+        onBack={goBackToAlbums}
+      />
+    </div>
+  );
+}
+
+  useEffect(() => {
+  if (window.location.hash === '#beyond') {
+    requestAnimationFrame(() => {
+      document.getElementById('beyond')?.scrollIntoView();
+    });
+  }
+}, []);
 
   return (
     <div className="site-shell">

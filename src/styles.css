@@ -842,6 +842,32 @@ h2 em {
   margin: 17px 0;
 }
 
+/* project report button */
+.project-report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  color: var(--wine2);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--wine2);
+  padding-bottom: 5px;
+  margin-top: 15px;
+  transition: opacity .2s, gap .2s;
+}
+
+.project-report-link:hover {
+  opacity: .75;
+  gap: 11px;
+}
+
+
+
 /* tags at bottom of each project */
 /*.project-tag {
   display: inline-block;

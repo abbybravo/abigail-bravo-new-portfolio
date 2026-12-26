@@ -126,7 +126,7 @@ const experience = [
 ];
 
 // ==================================================
-// SELECTED WORK
+// projects - SELECTED WORK
 // ==================================================
 
 const projects = [
@@ -136,6 +136,10 @@ const projects = [
     description:
       'Collaborated on a multidisciplinary engineering project to design, prototype, and test an automated object-sorting system.',
     impact: 'Top-3 team project · 433% Figure of Merit improvement',
+    report: {
+      href:"/reports/Final-Report.pdf",
+      label: 'READ THE FULL REPORT',
+    },
     visual: 'prototype',
     gallery: [
       {
@@ -1066,6 +1070,8 @@ function SelectedWork() {
                   ↳ {project.impact}
                 </div>
 
+                
+
                 {project.tag && (
                   <span className="project-tag">
                     {project.tag}
@@ -1073,6 +1079,17 @@ function SelectedWork() {
                 )}
 
                 <div className="project-actions">
+                  {project.report && (
+                  <a
+                    href={project.report.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-report-link"
+                  >
+                    <span>{project.report.label}</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
                   {project.href && (
                     <a
                       className="project-link"
